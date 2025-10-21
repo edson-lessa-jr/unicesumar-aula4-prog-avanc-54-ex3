@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+<h:head>
+  <title>Produtos</title>
+  <style>
+    .promo { background: #fff4cc; font-weight: bold; }
+    table { border-collapse: collapse; }
+    th, td { border: 1px solid #ccc; padding: 6px 10px; }
+  </style>
+</h:head>
+<h:body>
+  <h1>Cadastro de Produtos</h1>
+
+  <!-- Formulário básico com h:inputText e h:commandButton -->
+  <h:form prependId="false">
+    <h:panelGrid columns="2" columnClasses="label,field" styleClass="form">
+      <h:outputLabel for="nome" value="Nome:"/>
+      <h:inputText id="nome" value="#{produtoBean.nome}" required="true" requiredMessage="Informe o nome."/>
+
+      <h:outputLabel for="preco" value="Preço:"/>
+      <h:inputText id="preco" value="#{produtoBean.preco}" required="true" requiredMessage="Informe o preço, ex: 10.50"/>
+
+      <h:outputLabel for="promo" value="Promoção:"/>
+      <h:selectBooleanCheckbox id="promo" value="#{produtoBean.promocao}"/>
+    </h:panelGrid>
+
+    <h:commandButton value="Salvar" action="#{produtoBean.salvar}"/>
+  </h:form>
+
+  <h:messages globalOnly="true" />
+
+  <h:panelGroup rendered="#{not empty produtoBean.lista}">
+    <h2>Lista</h2>
+    <h:dataTable value="#{produtoBean.lista}" var="p">
+      <h:column>
+        <f:facet name="header">Nome</f:facet>
+        <h:panelGroup styleClass="#{p.promocao ? 'promo' : ''}">
+          <h:outputText value="#{p.nome}"/>
+        </h:panelGroup>
+      </h:column>
+      <h:column>
+        <f:facet name="header">Preço</f:facet>
+        <h:outputText value="#{p.precoFormatado}"/>
+      </h:column>
+      <h:column>
+        <f:facet name="header">Promoção</f:facet>
+        <h:outputText value="#{p.promocao ? 'Sim' : 'Não'}"/>
+      </h:column>
+    </h:dataTable>
+  </h:panelGroup>
+
+  <h:form>
+    <h:commandButton value="Voltar" action="index.xhtml?faces-redirect=true"/>
+  </h:form>
+</h:body>
+</html>
